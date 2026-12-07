@@ -26,21 +26,35 @@ Since the first (LSB) flip-flop needs to toggle at every clock pulse, its J and 
 The next flip-flop need only “recognize” that the first flip-flop’s Q output is high to be made ready to toggle, so no AND gate is needed.
 However, the remaining flip-flops should be made ready to toggle only when all lower-order output bits are “high,” thus the need for AND gates.
 
-**Procedure**
-
-/* write all the steps invloved */
 
 **PROGRAM**
 
-/* Program for flipflops and verify its truth table in quartus using Verilog programming. 
+~~~
+module SyncUpCounter (
+    input        clk,
+    input        reset,
+    output reg [3:0] count
+);
 
-Developed by: RegisterNumber:
-*/
+always @(posedge clk) begin
+    if (reset)
+        count <= 4'b0000;
+    else
+        count <= count + 1'b1;
+end
+
+endmodule
+~~~
+ 
 
 **RTL LOGIC UP COUNTER**
+<img width="1085" height="572" alt="image" src="https://github.com/user-attachments/assets/27e4776d-75b4-4056-8b0b-e1a6c2c10576" />
 
 **TIMING DIAGRAM FOR IP COUNTER**
+<img width="1077" height="568" alt="image" src="https://github.com/user-attachments/assets/2ef851fd-f4df-4655-8881-37775f5851cc" />
 
 **TRUTH TABLE**
+<img width="1076" height="731" alt="image" src="https://github.com/user-attachments/assets/19e503a4-773f-4139-8acf-d8194f507f33" />
 
 **RESULTS**
+Thus,The program executed sucessfully
